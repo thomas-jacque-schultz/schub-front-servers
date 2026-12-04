@@ -47,9 +47,9 @@ export interface PortfolioContent {
     body: string;
     ctaServers: string;
   };
-  currentRoleGap: {
+  currentRole: {
     heading: string;
-    placeholder: string;
+    body: string;
   };
   sections: {
     projects: { title: string; intro: string };
@@ -91,12 +91,14 @@ const fr: PortfolioContent = {
       "code qui tourne, et les raisons écrites des choix qu'il porte.",
     ctaServers: "Voir les serveurs en direct",
   },
-  currentRoleGap: {
+  currentRole: {
     heading: "Aujourd'hui",
-    placeholder:
-      "[À COMPLÉTER — deux ou trois phrases sur le poste actuel chez Liebherr Mining, avec la " +
-      "pile réellement employée. C'est le premier paragraphe que lit un visiteur : la page ne " +
-      "se publie pas tant que ce texte est affiché.]",
+    body:
+      "Chez Liebherr Mining, je travaille sur un FMS (fleet management system), le logiciel qui " +
+      "suit et coordonne les engins d'une mine. Ce sont des microservices sur Docker Swarm, en " +
+      ".NET et en React, qui échangent par événements via DDS et RabbitMQ. L'équipe s'y tient à " +
+      "des principes qui passent à l'échelle : un design system commun et une architecture " +
+      "pilotée par les événements.",
   },
   sections: {
     projects: {
@@ -304,12 +306,14 @@ const en: PortfolioContent = {
       "reasons behind the choices it carries.",
     ctaServers: "See the servers live",
   },
-  currentRoleGap: {
+  currentRole: {
     heading: "Right now",
-    placeholder:
-      "[TO BE WRITTEN — two or three sentences about the current role at Liebherr Mining, with " +
-      "the actual stack. This is the first paragraph a visitor reads: the page does not go live " +
-      "while this text is on screen.]",
+    body:
+      "At Liebherr Mining I work on an FMS (fleet management system), the software that tracks " +
+      "and coordinates the machines on a mine site. It is built as microservices on Docker " +
+      "Swarm, in .NET and React, talking to each other through events over DDS and RabbitMQ. " +
+      "The team holds to principles that scale: a shared design system and an event-driven " +
+      "architecture.",
   },
   sections: {
     projects: {
