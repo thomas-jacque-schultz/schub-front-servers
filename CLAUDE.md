@@ -221,10 +221,9 @@ et le formulaire est en bas de cette page, sous le titre *Feedback*. Il vit dans
 plus tard sans réécrire la page. Les deux langues y sont côte à côte, et `PortfolioSections.tsx`
 ne contient aucune phrase.
 
-Ce qui manque y est **visible**, pas masqué : le paragraphe sur le poste actuel s'affiche en
-alerte avec un texte entre crochets, et **l'alerte a suivi le contenu** — elle dit que cette
-page-là n'est pas publiable, ce qui reste vrai. L'adresse e-mail n'est **pas** publiée : le
-formulaire existe pour la remplacer.
+Ce qui manque y est **visible**, pas masqué : un texte absent s'affiche entre crochets plutôt
+que d'être inventé. Le paragraphe sur le poste actuel (*Aujourd'hui*) a été écrit le 04-12 depuis
+ce qu'il en a dit. L'adresse e-mail n'est **pas** publiée : le formulaire existe pour la remplacer.
 
 ## La route publique de contact
 

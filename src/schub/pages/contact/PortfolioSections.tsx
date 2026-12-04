@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import {
-  Alert,
   Avatar,
   Button,
   Card,
@@ -49,9 +48,9 @@ export function PortfolioSections() {
         </Stack>
       </Stack>
 
-      <Alert severity="warning" title={content.currentRoleGap.heading}>
-        {content.currentRoleGap.placeholder}
-      </Alert>
+      <Card title={content.currentRole.heading}>
+        <Text>{content.currentRole.body}</Text>
+      </Card>
 
       <Stack spacing={2}>
         <Text variant="title">{content.sections.projects.title}</Text>
