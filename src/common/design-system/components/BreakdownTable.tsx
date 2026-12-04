@@ -53,8 +53,8 @@ export interface BreakdownTableProps {
   toggleLabel: (column: string, open: boolean) => string;
 }
 
-// Un joueur par ligne, une source par colonne. Chaque colonne a sa propre échelle, en fond de cellule : on y compare
-// les joueurs entre eux, le chiffre écrit dit la grandeur. Une colonne se déplie en ses parts, pour tous à la fois.
+// Un joueur par ligne, une source par colonne. Chaque colonne a sa propre échelle, en barre sous le chiffre : on y
+// compare les joueurs entre eux, le chiffre écrit dit la grandeur. Une colonne se déplie en ses parts, pour tous à la fois.
 export function BreakdownTable({
   caption,
   rowHeader,
@@ -86,8 +86,7 @@ export function BreakdownTable({
       return apres;
     });
 
-  // La barre est un trait au pied de la cellule : elle ne prend aucune hauteur. Une colonne où tous valent autant
-  // n'en a pas : elle ne départage personne.
+  // Une colonne où tous valent autant n'a pas de barre : elle ne départage personne.
   const egales = (lire: (ligne: BreakdownRow) => number) =>
     lignes.every((ligne) => lire(ligne) === lire(lignes[0]));
 
@@ -130,12 +129,6 @@ export function BreakdownTable({
     fontVariantNumeric: "tabular-nums",
     fontSize: "0.82rem",
   };
-  const trait = (sens: "left" | "right", part: number, couleur: string) => ({
-    backgroundImage: `linear-gradient(to ${sens}, ${couleur} ${part}%, transparent ${part}%)`,
-    backgroundSize: "100% 3px",
-    backgroundPosition: "bottom",
-    backgroundRepeat: "no-repeat",
-  });
 
   return (
     <Box
@@ -328,6 +321,7 @@ export function BreakdownTable({
                   </Box>
                   {cellules.map((cellule) => {
                     const v = valeur(ligne, cellule.parts);
+                    const max = maxima[cellule.key];
                     return (
                       <Box
                         component="td"
@@ -335,19 +329,19 @@ export function BreakdownTable({
                         sx={{
                           ...chiffre,
                           ...(cellule.first ? separation : {}),
-                          px: 1,
+                          ...celluleChiffre,
                           textAlign: "right",
                           color: v > 0 ? "text.primary" : "text.disabled",
-                          ...(maxima[cellule.key] === null
-                            ? {}
-                            : trait(
-                                "left",
-                                (100 * v) / (maxima[cellule.key] ?? 1),
-                                chart.mark,
-                              )),
                         }}
                       >
                         {format(v)}
+                        {max != null && (
+                          <Barre
+                            part={v / max}
+                            couleur={chart.mark}
+                            rail={chart.track}
+                          />
+                        )}
                       </Box>
                     );
                   })}
@@ -356,7 +350,7 @@ export function BreakdownTable({
                     sx={{
                       ...chiffre,
                       ...separation,
-                      px: 1,
+                      ...celluleChiffre,
                       textAlign: "right",
                       fontWeight: 700,
                     }}
@@ -369,15 +363,8 @@ export function BreakdownTable({
                       sx={{
                         ...chiffre,
                         ...separation,
-                        px: 1,
+                        ...celluleChiffre,
                         whiteSpace: "nowrap",
-                        ...(ligne.last
-                          ? trait(
-                              "right",
-                              (100 * ligne.last.value) / maxDernier,
-                              chart.markMuted,
-                            )
-                          : {}),
                       }}
                     >
                       {ligne.last && (
@@ -391,6 +378,11 @@ export function BreakdownTable({
                               {ligne.last.note}
                             </Box>
                           )}
+                          <Barre
+                            part={ligne.last.value / maxDernier}
+                            couleur={chart.markSecondary}
+                            rail={chart.track}
+                          />
                         </>
                       )}
                     </Box>
@@ -404,6 +396,41 @@ export function BreakdownTable({
     </Box>
   );
 }
+
+// Le rail montre l'échelle de la colonne : une barre pleine est le plus haut du tableau. Il est décoratif, le chiffre
+// au-dessus dit déjà la valeur.
+function Barre({
+  part,
+  couleur,
+  rail,
+}: {
+  part: number;
+  couleur: string;
+  rail: string;
+}) {
+  return (
+    <Box
+      aria-hidden
+      sx={{
+        mt: 0.5,
+        height: 5,
+        borderRadius: `${radii.sm}px`,
+        backgroundColor: rail,
+        overflow: "hidden",
+      }}
+    >
+      <Box
+        sx={{
+          width: `${Math.min(1, Math.max(0, part)) * 100}%`,
+          height: "100%",
+          backgroundColor: couleur,
+        }}
+      />
+    </Box>
+  );
+}
+
+const celluleChiffre = { px: 1, py: 0.75, verticalAlign: "top" } as const;
 
 const visuallyHidden = {
   position: "absolute",
