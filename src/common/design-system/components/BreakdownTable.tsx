@@ -382,6 +382,7 @@ export function BreakdownTable({
                             part={ligne.last.value / maxDernier}
                             couleur={chart.markSecondary}
                             rail={chart.track}
+                            largeurMax={160}
                           />
                         </>
                       )}
@@ -403,16 +404,20 @@ function Barre({
   part,
   couleur,
   rail,
+  largeurMax,
 }: {
   part: number;
   couleur: string;
   rail: string;
+  /** La colonne de texte s’étire : sans plafond, sa barre écraserait celles des chiffres. */
+  largeurMax?: number;
 }) {
   return (
     <Box
       aria-hidden
       sx={{
         mt: 0.5,
+        maxWidth: largeurMax,
         height: 5,
         borderRadius: `${radii.sm}px`,
         backgroundColor: rail,
